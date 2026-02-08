@@ -19,5 +19,6 @@
 
 # --- Temporary/Log Files ---
 **/nosync/
+**/.cache/
 *.log
 *.tmp

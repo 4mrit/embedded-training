@@ -1,13 +1,13 @@
 #include <Arduino.h>
 
-const int FIRE_PIN = 2;   // Digital Flame Sensor
+const int FIRE_PIN = 8;   // Digital Flame Sensor
 const int GAS_PIN = A1;    // MQ Gas Sensor
 const int RAIN_PIN = A2;   // Rain Sensor
 
 const int LED_FIRE_PIN = 3;    // RED
 const int LED_RAIN_PIN = 4;    // BLUE
 const int LED_GAS_PIN = 5;     // GREEN
-const int BUZZER_PIN = 6;
+const int BUZZER_PIN = 9;
 const int BUZZER_FREQ = 2000;
 
 // --- THRESHOLDS ---
@@ -40,6 +40,13 @@ void loop() {
   bool isFire = !digitalRead(FIRE_PIN); // Flame sensors usually output LOW when fire is detected
   int gasVal = analogRead(GAS_PIN);
   int rainVal = analogRead(RAIN_PIN);
+
+  Serial.print("Raw Value: Gas - ");
+  Serial.print(gasVal);
+  Serial.print(" , Rain - ");
+  Serial.print(rainVal);
+  Serial.print(" , Fire - ");
+  Serial.println(isFire);
 
   // 2. Logic Check
   bool gasDanger = (gasVal > GAS_THRESHOLD);
